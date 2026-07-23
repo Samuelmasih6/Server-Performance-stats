@@ -37,7 +37,38 @@ memory_usage() {
     echo "Usage Percentage : ${percent}%"
 }
 
+disk_usage() {
+    read total used available percent <<< $(df -h / | awk 'NR==2 {print $2,$3,$4,$5}')
+
+    echo
+    echo "Disk Usage"
+    echo "----------"
+    echo "Total Disk Space : $total"
+    echo "Used Space       : $used"
+    echo "Available Space  : $available"
+    echo "Usage Percentage : $percent"
+}
+
+top_cpu_processes() {
+    echo
+    echo "Top 5 Processes by CPU Usage"
+    echo "----------------------------"
+
+    ps -eo pid,comm,%cpu --sort=-%cpu | head -n 6
+}
+
+top_memory_processes() {
+    echo
+    echo "Top 5 Processes by Memory Usage"
+    echo "-------------------------------"
+
+    ps -eo pid,comm,%mem --sort=-%mem | head -n 6
+}
+
 print_header
 system_info
 cpu_usage
 memory_usage
+disk_usage
+top_cpu_processes
+top_memory_processes

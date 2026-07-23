@@ -108,8 +108,8 @@ memory_usage() {
 
     local total used free shared cache available percent
 
-    read total used free shared cache available <<< \
-        $(free -m | awk '/Mem:/ {print $2,$3,$4,$5,$6,$7}')
+    read -r total used available <<< \
+"$(free -m | awk '/Mem:/ {print $2,$3,$7}')"
 
     percent=$(awk "BEGIN {printf \"%.2f\", ($used/$total)*100}")
 
@@ -125,8 +125,8 @@ disk_usage() {
 
     local total used available percent
 
-    read total used available percent <<< \
-        $(df -h / | awk 'NR==2 {print $2,$3,$4,$5}')
+    read -r total used available percent <<< \
+"$(df -h / | awk 'NR==2 {print $2,$3,$4,$5}')"
 
     print_section "Disk Usage"
 

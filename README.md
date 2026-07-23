@@ -231,7 +231,7 @@ This project is licensed under the MIT License.
 
 ## Acknowledgements
 
-This project was inspired by the **Server Performance Stats** project from the DevOps roadmap and was built as a hands-on exercise to develop Linux administration and shell scripting skills.
+This project was inspired by the **[Server Performance Stats](https://roadmap.sh/projects/server-stats)** project from the DevOps roadmap and was built as a hands-on exercise to develop Linux administration and shell scripting skills.
 
 ---
 

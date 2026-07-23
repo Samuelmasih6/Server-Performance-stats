@@ -65,10 +65,47 @@ top_memory_processes() {
     ps -eo pid,comm,%mem --sort=-%mem | head -n 6
 }
 
+os_version() {
+    os=$(grep PRETTY_NAME /etc/os-release | cut -d= -f2 | tr -d '"')
+
+    echo
+    echo "Operating System"
+    echo "----------------"
+    echo "OS : $os"
+}
+
+uptime_info() {
+    echo
+    echo "System Uptime"
+    echo "-------------"
+    echo "Uptime : $(uptime -p)"
+}
+
+load_average() {
+    echo
+    echo "Load Average"
+    echo "------------"
+    echo "1, 5, 15 min :$(uptime | awk -F'load average:' '{print $2}')"
+}
+
+logged_users() {
+    echo
+    echo "Logged-in Users"
+    echo "---------------"
+    echo "Current Users : $(who | wc -l)"
+}
+
 print_header
+
 system_info
+os_version
+uptime_info
+load_average
+logged_users
+
 cpu_usage
 memory_usage
 disk_usage
+
 top_cpu_processes
 top_memory_processes
